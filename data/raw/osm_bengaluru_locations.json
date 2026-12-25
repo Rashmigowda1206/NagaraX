@@ -1,0 +1,282 @@
+{
+  "MG Road": {
+    "lat": 12.9755264,
+    "lon": 77.6067902,
+    "osm_place_id": "253302823",
+    "display_name": "Mahatma Gandhi Road, Shanthala Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India",
+    "osm_type": "node",
+    "osm_id": 6400857554
+  },
+  "Trinity Circle": {
+    "lat": 12.972629,
+    "lon": 77.6197459,
+    "osm_place_id": "250512503",
+    "display_name": "Trinity Circle, Mahatma Gandhi Road, Hanumanthappa Layout, K Kamaraj Ward, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560042, India",
+    "osm_type": "way",
+    "osm_id": 1246412856
+  },
+  "Brigade Road": {
+    "lat": 12.9672577,
+    "lon": 77.606463,
+    "osm_place_id": "249738246",
+    "display_name": "Brigade Road, Arab Lines, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560025, India",
+    "osm_type": "way",
+    "osm_id": 239572010
+  },
+  "Cubbon Park": {
+    "lat": 12.9742535,
+    "lon": 77.5921906,
+    "osm_place_id": "251868009",
+    "display_name": "Cubbon Park, Sampangirama Nagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, India",
+    "osm_type": "way",
+    "osm_id": 22895320
+  },
+  "Majestic": {
+    "lat": 12.9781847,
+    "lon": 77.5721851,
+    "osm_place_id": "252372423",
+    "display_name": "Kempegowda Bus Station, Railway Station Subway, Gandhinagar, Nehru Nagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560009, India",
+    "osm_type": "way",
+    "osm_id": 239832511
+  },
+  "KR Market": {
+    "lat": 12.9635939,
+    "lon": 77.5774463,
+    "osm_place_id": "252624071",
+    "display_name": "KR Market, Kalasipalya Main Road, Kalasipalyam, D.V Gundappa Ward, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560002, India",
+    "osm_type": "node",
+    "osm_id": 6460998320
+  },
+  "Silk Board Junction": {
+    "lat": 12.9159792,
+    "lon": 77.623947,
+    "osm_place_id": "421002863",
+    "display_name": "Silk Board Junction, Srinagar - Kanyakumari Highway, MCHS Colony, HSR Layout, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560102, India",
+    "osm_type": "node",
+    "osm_id": 13955791827
+  },
+  "Electronic City": {
+    "lat": 12.8487599,
+    "lon": 77.648253,
+    "osm_place_id": "249890889",
+    "display_name": "Prime City Apartments, Electronic City, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560100, India",
+    "osm_type": "way",
+    "osm_id": 287685707
+  },
+  "Koramangala": {
+    "lat": 12.9357366,
+    "lon": 77.624081,
+    "osm_place_id": "250463906",
+    "display_name": "Koramangala, Sri Lakshmi Devi Ward, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560034, India",
+    "osm_type": "node",
+    "osm_id": 429918282
+  },
+  "HSR Layout": {
+    "lat": 12.9116225,
+    "lon": 77.6388622,
+    "osm_place_id": "252009038",
+    "display_name": "HSR Layout, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560102, India",
+    "osm_type": "relation",
+    "osm_id": 17168010
+  },
+  "Indiranagar": {
+    "lat": 12.9732913,
+    "lon": 77.6404672,
+    "osm_place_id": "252970207",
+    "display_name": "Indiranagar, Jogpalya, Bengaluru Central City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560008, India",
+    "osm_type": "node",
+    "osm_id": 448991617
+  },
+  "Whitefield": {
+    "lat": 12.9957428,
+    "lon": 77.7579489,
+    "osm_place_id": "252480302",
+    "display_name": "Whitefield (Kadugodi), SH35, Belathur, Bengaluru East City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560067, India",
+    "osm_type": "node",
+    "osm_id": 5760197744
+  },
+  "Marathahalli": {
+    "lat": 12.9552572,
+    "lon": 77.6984163,
+    "osm_place_id": "252100054",
+    "display_name": "Marathahalli, Bengaluru East City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, India",
+    "osm_type": "relation",
+    "osm_id": 19884550
+  },
+  "Bellandur": {
+    "lat": 12.9320495,
+    "lon": 77.6842915,
+    "osm_place_id": "252050056",
+    "display_name": "Bellandur, Bengaluru East City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, India",
+    "osm_type": "relation",
+    "osm_id": 19884585
+  },
+  "Outer Ring Road": {
+    "lat": 12.9750108,
+    "lon": 77.6974233,
+    "osm_place_id": "251906928",
+    "display_name": "Outer Ring Road, Wasa Layout, Doddanekundi, Dodda Nekkundi, Bengaluru East City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560037, India",
+    "osm_type": "way",
+    "osm_id": 1188322174
+  },
+  "Hebbal": {
+    "lat": 13.0382184,
+    "lon": 77.5919,
+    "osm_place_id": "249448384",
+    "display_name": "Hebbal, Bengaluru North City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, India",
+    "osm_type": "relation",
+    "osm_id": 19883365
+  },
+  "Yeshwanthpur": {
+    "lat": 13.0176937,
+    "lon": 77.5555009,
+    "osm_place_id": "252054439",
+    "display_name": "BMTC Depot 8 (Yeshwanthpura), Subedarpalya, Bengaluru West City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, India",
+    "osm_type": "way",
+    "osm_id": 1238794971
+  },
+  "KR Puram": {
+    "lat": 12.9999024,
+    "lon": 77.6776703,
+    "osm_place_id": "252415003",
+    "display_name": "Krishnarajapura, Krishnarajapura Metro Station Road, Udaya Nagar, B. Narayanapura, A Narayanapura, Bengaluru East City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560016, India",
+    "osm_type": "node",
+    "osm_id": 5760197765
+  },
+  "Banashankari": {
+    "lat": 12.9278196,
+    "lon": 77.556621,
+    "osm_place_id": "252800358",
+    "display_name": "Banashankari, Kathriguppe, Bengaluru West City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560050, India",
+    "osm_type": "node",
+    "osm_id": 12816045429
+  },
+  "Jayanagar": {
+    "lat": 12.9292731,
+    "lon": 77.5824229,
+    "osm_place_id": "253043585",
+    "display_name": "Jayanagar, Tilak Nagara, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560041, India",
+    "osm_type": "node",
+    "osm_id": 429853334
+  },
+  "Rajajinagar": {
+    "lat": 13.0005359,
+    "lon": 77.5496996,
+    "osm_place_id": "252120897",
+    "display_name": "Rajajinagar, Chord Road, Ketamaranahalli, Basaveshwaranagar, Kethamaranahalli, Bengaluru West City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560010, India",
+    "osm_type": "node",
+    "osm_id": 1565099120
+  },
+  "Vijayanagar": {
+    "lat": 12.9709537,
+    "lon": 77.5373851,
+    "osm_place_id": "252892008",
+    "display_name": "Vijayanagar, Chord Road, M C Layout, Dr. Vishnuvardhan Ward, Bengaluru West City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560040, India",
+    "osm_type": "node",
+    "osm_id": 5760197784
+  },
+  "Kempegowda International Airport": {
+    "lat": 13.1976048,
+    "lon": 77.7074856,
+    "osm_place_id": "252664503",
+    "display_name": "Kempegowda International Airport, Airport City Road, Mylanahalli, Bengaluru, Devanahalli taluku, Bengaluru North, Karnataka, 560300, India",
+    "osm_type": "way",
+    "osm_id": 252746837
+  },
+  "M.G. Road": {
+    "lat": 12.9755264,
+    "lon": 77.6067902,
+    "osm_place_id": "253302823",
+    "display_name": "Mahatma Gandhi Road, Shanthala Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India",
+    "osm_type": "node",
+    "osm_id": 6400857554
+  },
+  "100 Feet Road": {
+    "lat": 12.9751791,
+    "lon": 77.6410743,
+    "osm_place_id": "252054311",
+    "display_name": "100 Feet Road, Defence Colony, Indiranagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560008, India",
+    "osm_type": "way",
+    "osm_id": 27227507
+  },
+  "Anil Kumble Circle": {
+    "lat": 12.9765243,
+    "lon": 77.6018241,
+    "osm_place_id": "252078372",
+    "display_name": "Anil Kumble Circle, Mahatma Gandhi Road, Shanthala Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India",
+    "osm_type": "way",
+    "osm_id": 1217769130
+  },
+  "Ballari Road": {
+    "lat": 13.06541,
+    "lon": 77.5933511,
+    "osm_place_id": "252665185",
+    "display_name": "Bellary Road, Byatarayanapura, Bengaluru North City Corporation, Bengaluru, Yelahanka taluku, Bengaluru Urban, Karnataka, 560092, India",
+    "osm_type": "way",
+    "osm_id": 556976550
+  },
+  "CMH Road": {
+    "lat": 12.9785334,
+    "lon": 77.6437489,
+    "osm_place_id": "254723779",
+    "display_name": "Chinmaya Mission Hospital Road, Subedar Garden, Thippasandra, Indiranagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560038, India",
+    "osm_type": "way",
+    "osm_id": 492431226
+  },
+  "Hebbal Flyover": {
+    "lat": 13.041662,
+    "lon": 77.5899438,
+    "osm_place_id": "252556586",
+    "display_name": "Hebbal Flyover, Bhoopasandra, Bengaluru North City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560024, India",
+    "osm_type": "way",
+    "osm_id": 377852248
+  },
+  "Hosur Road": {
+    "lat": 12.9385524,
+    "lon": 77.6100157,
+    "osm_place_id": "250545650",
+    "display_name": "Hosur Road, Lakkasandra, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560029, India",
+    "osm_type": "way",
+    "osm_id": 1076239677
+  },
+  "Jayanagar 4th Block": {
+    "lat": 12.9265737,
+    "lon": 77.5835041,
+    "osm_place_id": "252958237",
+    "display_name": "Jayanagar 4th Block, Tilak Nagara, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560011, India",
+    "osm_type": "relation",
+    "osm_id": 17252542
+  },
+  "Marathahalli Bridge": {
+    "lat": 12.9567046,
+    "lon": 77.7046424,
+    "osm_place_id": "250519377",
+    "display_name": "Marathahalli Bridge, Varthur Road, Marathahalli, Bengaluru East City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560037, India",
+    "osm_type": "way",
+    "osm_id": 1225572735
+  },
+  "Sarjapur Road": {
+    "lat": 12.9244884,
+    "lon": 77.6451418,
+    "osm_place_id": "253265607",
+    "display_name": "Sarjapur Road, Sector 1, HSR Layout, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560034, India",
+    "osm_type": "way",
+    "osm_id": 631197942
+  },
+  "Sony World Junction": {
+    "lat": 12.9375016,
+    "lon": 77.6266111,
+    "osm_place_id": "253134849",
+    "display_name": "Sony World Signal, Srinivagilu Main Road, Koramangala 6th Block, Koramangala, Sri Lakshmi Devi Ward, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560095, India",
+    "osm_type": "node",
+    "osm_id": 12621966843
+  },
+  "South End Circle": {
+    "lat": 12.9367265,
+    "lon": 77.5800454,
+    "osm_place_id": "253276618",
+    "display_name": "South End Circle, Elephant Rock Road, Yediyuru, Bengaluru West City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560004, India",
+    "osm_type": "way",
+    "osm_id": 1228270338
+  }
+}

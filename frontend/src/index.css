@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --nx-bg: #f5f7fa;
+    --nx-surface: #ffffff;
+    --nx-surface-alt: #f0f4f8;
+    --nx-blue: #2563eb;
+    --nx-blue-soft: #3b82f6;
+    --nx-mint: #10b981;
+    --nx-teal: #0d9488;
+    --nx-text: #172033;
+    --nx-muted: #64748b;
+    --nx-border: #e5eaf0;
+    --nx-warning: #f59e0b;
+    --nx-critical: #ef4444;
+    --nx-success: #16a34a;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--nx-bg);
+    color: var(--nx-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Theme 6: Modern Mobility Platform Surface Helpers */
+.mobility-card {
+  background-color: #ffffff;
+  border: 1px solid #e5eaf0;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+}
+
+.mobility-surface-alt {
+  background-color: #f0f4f8;
+  border: 1px solid #e5eaf0;
+  border-radius: 12px;
+}
+
+.mobility-input {
+  background-color: #ffffff;
+  border: 1px solid #d7dfe9;
+  border-radius: 10px;
+  color: #172033;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mobility-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Clean subtle light scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f5f7fa;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* MapLibre Light Popups */
+.maplibregl-popup-content {
+  background: #ffffff !important;
+  color: #172033 !important;
+  border: 1px solid #e5eaf0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12) !important;
+  padding: 10px 14px !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: #ffffff !important;
+}

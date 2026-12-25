@@ -1,0 +1,30 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Frontend dependencies & build output
+frontend/node_modules/
+frontend/dist/
+node_modules/
+
+# Secrets & local overrides
+.env
+.env.local
+.env.*.local
+.vercel
+
+# Runtime database journals & ephemeral exports
+data/*.db-wal
+data/*.db-shm
+data/reports/
+data/uploads/test_*
+backend/runtime_seed/*.db-wal
+backend/runtime_seed/*.db-shm
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
