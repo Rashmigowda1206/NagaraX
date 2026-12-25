@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 import os
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
@@ -39,6 +40,7 @@ from app.core.config import get_settings
 from app.db.models import AccidentRecord, ModelMetric, ModelRegistry, PredictionResult, TrafficObservation
 
 settings = get_settings()
+_RETRAIN_LOCK = threading.Lock()
 
 
 def _load_traffic_dataframe(db: Session) -> pd.DataFrame:
@@ -198,9 +200,10 @@ def train_all_models(db: Session) -> dict[str, Any]:
     # ------------------------------------------------------------------
     # MODEL 1: TRAFFIC VOLUME PREDICTION (Regression)
     # ------------------------------------------------------------------
+    _jobs = 1 if os.environ.get("VERCEL") else -1
     vol_candidates = {
         "LinearRegression": LinearRegression(),
-        "RandomForestRegressor": RandomForestRegressor(n_estimators=90, max_depth=12, random_state=42, n_jobs=-1),
+        "RandomForestRegressor": RandomForestRegressor(n_estimators=90, max_depth=12, random_state=42, n_jobs=_jobs),
         "GradientBoostingRegressor": GradientBoostingRegressor(n_estimators=100, max_depth=4, random_state=42),
     }
     vol_evals = []
@@ -254,7 +257,7 @@ def train_all_models(db: Session) -> dict[str, Any]:
 
     cong_candidates = {
         "RandomForestClassifier": RandomForestClassifier(
-            n_estimators=100, max_depth=12, class_weight="balanced", random_state=42, n_jobs=-1
+            n_estimators=100, max_depth=12, class_weight="balanced", random_state=42, n_jobs=_jobs
         ),
         "GradientBoostingClassifier": GradientBoostingClassifier(n_estimators=90, max_depth=3, random_state=42),
         "HistGradientBoostingClassifier": HistGradientBoostingClassifier(
@@ -377,7 +380,7 @@ def train_all_models(db: Session) -> dict[str, Any]:
     sev_candidates = {
         "LogisticRegression": LogisticRegression(max_iter=500, class_weight="balanced", random_state=42),
         "RandomForestClassifier": RandomForestClassifier(
-            n_estimators=90, max_depth=10, class_weight="balanced", random_state=42, n_jobs=-1
+            n_estimators=90, max_depth=10, class_weight="balanced", random_state=42, n_jobs=_jobs
         ),
         "GradientBoostingClassifier": GradientBoostingClassifier(n_estimators=80, max_depth=3, random_state=42),
     }
@@ -620,30 +623,55 @@ def predict_traffic_scenario(
         pred_volume, res_std, vol_conf, cong_label, cong_conf, sev_label, sev_conf = _run_inference(
             vol_rec, cong_rec, sev_rec
         )
-    except (AttributeError, ValueError, FileNotFoundError, ModuleNotFoundError):
-        # Cross-version sklearn pickle or missing model recovery: retrain active models seamlessly
-        train_all_models(db)
-        vol_rec = (
-            db.query(ModelRegistry)
-            .filter(ModelRegistry.model_key == "traffic_volume_prediction", ModelRegistry.is_active.is_(True))
-            .order_by(ModelRegistry.trained_at.desc())
-            .first()
-        )
-        cong_rec = (
-            db.query(ModelRegistry)
-            .filter(ModelRegistry.model_key == "congestion_prediction", ModelRegistry.is_active.is_(True))
-            .order_by(ModelRegistry.trained_at.desc())
-            .first()
-        )
-        sev_rec = (
-            db.query(ModelRegistry)
-            .filter(ModelRegistry.model_key == "accident_severity_classification", ModelRegistry.is_active.is_(True))
-            .order_by(ModelRegistry.trained_at.desc())
-            .first()
-        )
-        pred_volume, res_std, vol_conf, cong_label, cong_conf, sev_label, sev_conf = _run_inference(
-            vol_rec, cong_rec, sev_rec
-        )
+    except Exception:
+        # Cross-version sklearn pickle (e.g. TypeError/AttributeError) or missing artifact recovery:
+        # serialize one-time in-container retraining into writable /tmp models_dir and retry.
+        with _RETRAIN_LOCK:
+            vol_rec = (
+                db.query(ModelRegistry)
+                .filter(ModelRegistry.model_key == "traffic_volume_prediction", ModelRegistry.is_active.is_(True))
+                .order_by(ModelRegistry.trained_at.desc())
+                .first()
+            )
+            try:
+                cong_rec = (
+                    db.query(ModelRegistry)
+                    .filter(ModelRegistry.model_key == "congestion_prediction", ModelRegistry.is_active.is_(True))
+                    .order_by(ModelRegistry.trained_at.desc())
+                    .first()
+                )
+                sev_rec = (
+                    db.query(ModelRegistry)
+                    .filter(ModelRegistry.model_key == "accident_severity_classification", ModelRegistry.is_active.is_(True))
+                    .order_by(ModelRegistry.trained_at.desc())
+                    .first()
+                )
+                pred_volume, res_std, vol_conf, cong_label, cong_conf, sev_label, sev_conf = _run_inference(
+                    vol_rec, cong_rec, sev_rec
+                )
+            except Exception:
+                train_all_models(db)
+                vol_rec = (
+                    db.query(ModelRegistry)
+                    .filter(ModelRegistry.model_key == "traffic_volume_prediction", ModelRegistry.is_active.is_(True))
+                    .order_by(ModelRegistry.trained_at.desc())
+                    .first()
+                )
+                cong_rec = (
+                    db.query(ModelRegistry)
+                    .filter(ModelRegistry.model_key == "congestion_prediction", ModelRegistry.is_active.is_(True))
+                    .order_by(ModelRegistry.trained_at.desc())
+                    .first()
+                )
+                sev_rec = (
+                    db.query(ModelRegistry)
+                    .filter(ModelRegistry.model_key == "accident_severity_classification", ModelRegistry.is_active.is_(True))
+                    .order_by(ModelRegistry.trained_at.desc())
+                    .first()
+                )
+                pred_volume, res_std, vol_conf, cong_label, cong_conf, sev_label, sev_conf = _run_inference(
+                    vol_rec, cong_rec, sev_rec
+                )
 
     db.add(
         PredictionResult(
