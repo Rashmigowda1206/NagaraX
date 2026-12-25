@@ -591,27 +591,59 @@ def predict_traffic_scenario(
         ]
     )
 
-    vol_bundle = joblib.load(_resolve_model_artifact(vol_rec.artifact_path))
-    pred_volume = max(0, int(round(float(vol_bundle["pipeline"].predict(X_in)[0]))))
-    res_std = float(vol_bundle.get("residual_std", 4000.0))
-    vol_conf = round(max(0.15, min(0.98, 1.0 - (res_std / max(pred_volume, 1)))), 3)
+    def _run_inference(v_rec: ModelRegistry, c_rec: ModelRegistry, s_rec: Optional[ModelRegistry]):
+        vol_bundle = joblib.load(_resolve_model_artifact(v_rec.artifact_path))
+        p_vol = max(0, int(round(float(vol_bundle["pipeline"].predict(X_in)[0]))))
+        r_std = float(vol_bundle.get("residual_std", 4000.0))
+        v_conf = round(max(0.15, min(0.98, 1.0 - (r_std / max(p_vol, 1)))), 3)
 
-    cong_bundle = joblib.load(_resolve_model_artifact(cong_rec.artifact_path))
-    cong_idx = int(cong_bundle["pipeline"].predict(X_in)[0])
-    cong_label = cong_bundle["int_to_label"].get(cong_idx, "ORANGE")
-    cong_conf = None
-    if hasattr(cong_bundle["pipeline"], "predict_proba"):
-        probs = cong_bundle["pipeline"].predict_proba(X_in)[0]
-        cong_conf = round(float(np.max(probs)), 3)
+        cong_bundle = joblib.load(_resolve_model_artifact(c_rec.artifact_path))
+        c_idx = int(cong_bundle["pipeline"].predict(X_in)[0])
+        c_label = cong_bundle["int_to_label"].get(c_idx, "ORANGE")
+        c_conf = None
+        if hasattr(cong_bundle["pipeline"], "predict_proba"):
+            c_probs = cong_bundle["pipeline"].predict_proba(X_in)[0]
+            c_conf = round(float(np.max(c_probs)), 3)
 
-    sev_label, sev_conf = "N/A", None
-    if sev_rec:
-        sev_bundle = joblib.load(_resolve_model_artifact(sev_rec.artifact_path))
-        s_idx = int(sev_bundle["pipeline"].predict(X_in)[0])
-        classes = sev_bundle.get("classes", ["LOW", "ELEVATED"])
-        sev_label = classes[s_idx] if s_idx < len(classes) else str(s_idx)
-        if hasattr(sev_bundle["pipeline"], "predict_proba"):
-            sev_conf = round(float(np.max(sev_bundle["pipeline"].predict_proba(X_in)[0])), 3)
+        s_label, s_conf = "N/A", None
+        if s_rec:
+            sev_bundle = joblib.load(_resolve_model_artifact(s_rec.artifact_path))
+            s_idx = int(sev_bundle["pipeline"].predict(X_in)[0])
+            classes = sev_bundle.get("classes", ["LOW", "ELEVATED"])
+            s_label = classes[s_idx] if s_idx < len(classes) else str(s_idx)
+            if hasattr(sev_bundle["pipeline"], "predict_proba"):
+                s_conf = round(float(np.max(sev_bundle["pipeline"].predict_proba(X_in)[0])), 3)
+
+        return p_vol, r_std, v_conf, c_label, c_conf, s_label, s_conf
+
+    try:
+        pred_volume, res_std, vol_conf, cong_label, cong_conf, sev_label, sev_conf = _run_inference(
+            vol_rec, cong_rec, sev_rec
+        )
+    except (AttributeError, ValueError, FileNotFoundError, ModuleNotFoundError):
+        # Cross-version sklearn pickle or missing model recovery: retrain active models seamlessly
+        train_all_models(db)
+        vol_rec = (
+            db.query(ModelRegistry)
+            .filter(ModelRegistry.model_key == "traffic_volume_prediction", ModelRegistry.is_active.is_(True))
+            .order_by(ModelRegistry.trained_at.desc())
+            .first()
+        )
+        cong_rec = (
+            db.query(ModelRegistry)
+            .filter(ModelRegistry.model_key == "congestion_prediction", ModelRegistry.is_active.is_(True))
+            .order_by(ModelRegistry.trained_at.desc())
+            .first()
+        )
+        sev_rec = (
+            db.query(ModelRegistry)
+            .filter(ModelRegistry.model_key == "accident_severity_classification", ModelRegistry.is_active.is_(True))
+            .order_by(ModelRegistry.trained_at.desc())
+            .first()
+        )
+        pred_volume, res_std, vol_conf, cong_label, cong_conf, sev_label, sev_conf = _run_inference(
+            vol_rec, cong_rec, sev_rec
+        )
 
     db.add(
         PredictionResult(

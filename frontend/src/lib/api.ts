@@ -41,10 +41,17 @@ export async function apiFetch<T = any>(path: string, options: RequestInit = {})
   if (!resp.ok) {
     let msg = `HTTP ${resp.status}`;
     try {
-      const err = await resp.json();
-      msg = err.detail || JSON.stringify(err);
+      const rawText = await resp.text();
+      if (rawText) {
+        try {
+          const err = JSON.parse(rawText);
+          msg = err.detail || JSON.stringify(err);
+        } catch {
+          msg = rawText;
+        }
+      }
     } catch {
-      msg = await resp.text();
+      // keep default HTTP status message
     }
     throw new Error(msg);
   }
